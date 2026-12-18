@@ -12,8 +12,10 @@ namespace control {
 /// lock-free; audio code reads the selected index once at each block boundary.
 class EngineSelection final {
  public:
-  EngineSelection(const char* const* names, uint8_t count,
-                  uint8_t initial = 0) noexcept
+  // Product startup may not run C++ dynamic initializers. Keep the name
+  // table, count and initial index in the flash-backed .data image.
+  constexpr EngineSelection(const char* const* names, uint8_t count,
+                            uint8_t initial = 0) noexcept
       : names_(names), count_(count),
         current_(count && initial < count ? initial : 0) {}
 

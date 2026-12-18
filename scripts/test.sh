@@ -15,3 +15,8 @@ printf 'port_performance: PASS\n'
 "$CXX" -std=c++11 -Wall -Wextra -Werror -I. tests/engine_indicator.cc -o "$D/engine_indicator"
 "$D/engine_indicator"
 printf 'engine_indicator: PASS\n'
+"$CXX" -std=c++11 -Wall -Wextra -Werror -Wno-unused-local-typedefs -Wno-unused-parameter -DTEST \
+  -Igoho_modules -Igoho_dsp/include -Ithird_party/mutable_instruments \
+  tests/bennu_board_reverb.cc -o "$D/bennu_board_reverb"
+"$D/bennu_board_reverb"
+printf 'bennu_board_reverb: PASS\n'

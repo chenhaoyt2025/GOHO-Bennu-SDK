@@ -43,3 +43,39 @@ No project should activate a new control merely because the facility exists.
 - DJ Filter 可绑定任何空闲旋钮；不绑定就旁路，原版占满就不抢。
   合并后的声音先过 DJ Filter，再进板载混响。左低通，中间直通，右高通。
 - 每个移植交付编号面板对应图和功能表；原版名字只放图的原版一侧。
+
+### Required Bennu onboard reverb / 必须保留的 Bennu 板载混响
+
+Every audio DSP port retains the Bennu board reverb by default. A port's
+native reverb is not a replacement. Only an explicit user request can omit
+the board effect; record that exception in the port's control list. Reverb
+amount zero is the normal control position, not a build-level opt-out.
+At zero the stock Bennu stops sending new input to the reverb. Its existing
+return decays naturally and the block's dry gain still interpolates. Zero is
+not an instant hard bypass or a promise of bit-identical output after a
+live tail. A separately authorized hard-bypass policy for a custom port
+must be described and tested separately; do not put it in the stock helper.
+
+- A wet-only SDK callback returns its wet block to the existing Processor.
+  It already gets the original board post-mix reverb; do not add a second
+  board pass or change its gain, media profile, or limiting path.
+- A port replacing the full DSP callback calls `ProcessBennuBoardReverb` (the
+  shared Bennu digital post-reverb helper), or the equivalent existing stock
+  post stage, exactly once on each valid stereo block. Initialize its
+  32768-sample state at the callback sample rate; never alias native reverb
+  memory. Pass the existing board amount (the stock reverb control and
+  assigned CV, overridden by CDC REV 0–100; OFF restores normal control).
+  Give native effect parameters their own bindings; do not silently use the
+  board reverb control to change both effects.
+- Complete native DSP, native effect, mix and any pre-reverb DJ filter first.
+  The board reverb must be on the shared output before final limiting and
+  before the block splits to analog DAC and USB capture. Do not put it in
+  the native feedback loop, on only one source, or after a gate replaces
+  an audio channel. Check a valid LINE/USB or SYNTH block as applicable.
+
+所有音频移植都默认保留 Bennu 板载混响，原生混响不能替代；只有用户明确要求才可去掉。
+只换湿声 DSP 时，沿用现有 Processor 的后级混响，不重复处理。替换整条 DSP 时，
+在原生效果、干湿合成和 DJ Filter 之后、最终限幅及实体／USB 输出前跑一次，
+保留板载旋钮、原有 CV 分配及 CDC REV 优先级。原生混响必须有独立绑定和独立状态内存。
+将混响调到 0 不送入新信号，但不会立即截掉已经存在的尾音，干声增益仍按块平滑。
+如有明确要求让某个固件在 0 时硬旁路，单独说明并验证，不改 Bennu 的默认规则。

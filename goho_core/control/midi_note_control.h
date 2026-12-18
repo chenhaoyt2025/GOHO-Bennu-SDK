@@ -34,7 +34,9 @@ class MidiNoteControl final {
   static constexpr float kCvChangeSemitones = 0.2f;
 
   /// MIDI channel is zero-based here, i.e. 0 corresponds to MIDI channel 1.
-  explicit MidiNoteControl(uint8_t channel = 0) noexcept
+  // The selected channel and neutral bend must exist before the first
+  // callbacks even on firmware that does not run dynamic initializers.
+  explicit constexpr MidiNoteControl(uint8_t channel = 0) noexcept
       : channel_(channel) {}
 
   void Reset() noexcept {

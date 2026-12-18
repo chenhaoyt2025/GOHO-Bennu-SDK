@@ -89,6 +89,9 @@ rendering mode does not run through this wet callback.
 | Feedback | `feedback` | Existing control at the wet processing boundary |
 | Mix and Reverb | Outside user DSP | Keep separate knobs and native behavior; fixed board reverb is applied after the dry/wet merge |
 
+See the [required Bennu board-reverb contract](PORT-PERFORMANCE.md#required-bennu-onboard-reverb--必须保留的-bennu-板载混响)
+for ports replacing the full DSP path.
+
 运行时 U1 进 GOHO 更新盘，U2 进系统 DFU；CDC 的 `XXX` 会重启进入更新盘。
 `0` 显示当前音源组，切换音源用 `USB` / `LINE` / `SYNTH`；`OFF` 恢复 AUTO 和旋钮混响。
 新算法只处理湿声，不控制固定混响或干湿比，也不重写 USB、校准或按键灯。
