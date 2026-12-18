@@ -10,6 +10,8 @@ USB Audio/MIDI/CDC and existing GOHO Bootloader update path. The original
 built-in synthesizer is a separate path. If you don't write code, start by
 pasting the prompt in START-HERE into your AI.
 
+**New board?** Follow [First install: USB 1 DFU and USB 2 updates](docs/FIRST-INSTALL.md#english) before flashing an SDK application.
+
 ## First build
 
 Clone this repository or download the full source for **v0.1.0-beta.1**,

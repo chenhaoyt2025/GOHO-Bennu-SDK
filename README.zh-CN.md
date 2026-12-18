@@ -7,6 +7,8 @@ GOHO SDK 是面向 GOHO 模块开发的工具包，不是单个模块专用的 S
 原平台的输入选择和增益、干湿比、板载混响、控件、USB Audio/MIDI/CDC 和校准保留；
 已有 GOHO Bootloader 不需要重装。波表合成是独立路径。不懂代码，就从上面的可复制提示词开始。
 
+**新板首次烧录：**看[核心板 USB 1 首装、控制板 USB 2 日常更新](docs/FIRST-INSTALL.md#中文)；已装兼容 Bootloader 的板子无需重刷 Combo。
+
 ## 第一次编译
 
 下载 **v0.1.0-beta.1** 完整源码，进入目录。准备 Bash、GNU Make、电脑本机 C++ 编译器、
