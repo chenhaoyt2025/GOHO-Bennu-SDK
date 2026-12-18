@@ -18,6 +18,38 @@ method described by its bootloader. Do not change flash layout or calibration.
 - Native USB Audio, MIDI, and CDC remain part of the application. VBUS, codec,
   and board wiring are not responsibilities of the DSP callback.
 
+## Engine/mode controls for ports / 移植时的引擎与模式控制
+
+**Preserve how the original is played.** Map the original controls by function
+and gesture, not by whatever the template happens to do. If the original uses
+buttons to select engines or banks, use the available GOHO buttons for that
+job. Preserve bank order, short/long press behavior, and visible model feedback
+where the available controls allow it. Don't use Feedback as a model selector
+just because a template does; retain the original role of knobs. If the
+hardware cannot match an original gesture, document that specific exception
+and the substitute. Keep existing platform diagnostics and audio-source
+controls intact.
+
+**CDC contract for multi-engine firmware:** `9` opens the engine/mode group and
+reports the current index, total count and name (where defined). While group 9
+is open, bare `+` and `-` select the next and previous engine/mode. Elsewhere
+they retain the existing monitor navigation. `E<number>` and `M<number>` are
+aliases for direct selection of the same zero-based list, e.g. `E0` or `M0`.
+Do not use `+1`, `-1`, `E+` or `M-` for stepping. Panel and CDC controls must
+agree on the current selection. `0` remains the audio-source group. Firmware
+without selectable engines/modes must not invent a list. This is a porting
+requirement, not a claim that the stock baseline implements engine switching.
+
+**移植优先保留原机的操作习惯。** 原版用按键选引擎或分组，就优先用 GOHO 的可用按键；
+尽量保留分组顺序、短按／长按和灯光提示。不要照搬范本，把 Feedback 旋钮拿来选引擎。
+只有控件确实不够才调整，并说明哪里不一样、改用什么操作。
+
+**多引擎固件的 CDC 约定：** `9` 显示当前序号、总数和名称（如有）；在第 9 组内，
+只输一个 `+` 或 `-` 就切到下一档或上一档；在其他组仍用于诊断组导航。
+`E数字` 和 `M数字` 是同一功能，直接跳到该档，从 0 开始。面板切换和 CDC 显示
+必须一致。`0` 仍是音源组。没有可切换引擎的固件不虚报档位。这是移植规范，
+不代表当前发布的基线固件已经有引擎切换功能。
+
 ## DSP-only entry / 只换 DSP 的入口
 
 Edit `goho_modules/bennu/dsp/user_dsp.h` only for a basic wet DSP. The
