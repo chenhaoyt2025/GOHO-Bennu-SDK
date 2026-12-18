@@ -50,6 +50,21 @@ requirement, not a claim that the stock baseline implements engine switching.
 必须一致。`0` 仍是音源组。没有可切换引擎的固件不虚报档位。这是移植规范，
 不代表当前发布的基线固件已经有引擎切换功能。
 
+### Engine indicator / 引擎灯
+
+Use the board's built-in RGB as the primary engine indicator. Match original
+colors and patterns where practical. The optional eight WS2812B LEDs may
+mirror or enhance the indication, but must not be required. For larger lists
+use distinct colors combined with steady, slow blink or fast blink. Three
+colors across three patterns plus fully off support ten distinct states.
+If off represents an engine, provide a visible acknowledgment on selection
+and keep its identity readable via CDC `9`. Document the mapping per port.
+
+板载 RGB 是主引擎指示，尽量还原原版颜色和闪法；额外 8 颗 WS2812B 只能做增强，
+没有灯条也要能辨认档位。多引擎可用颜色配合常亮、慢闪、快闪。3 色 × 3 种状态加全灭
+共 10 档；全灭如果用于某档，切入时给一个可见确认，且 CDC `9` 仍要能查到该档。
+每个移植项目记录自己的对应表。
+
 ## DSP-only entry / 只换 DSP 的入口
 
 Edit `goho_modules/bennu/dsp/user_dsp.h` only for a basic wet DSP. The
