@@ -1,9 +1,10 @@
-# GOHO Bennu SDK
+# GOHO SDK
 
 [简体中文](README.zh-CN.md) · [Copy a prompt for your AI](START-HERE.md) ·
 [Hardware and DSP bindings](docs/INTERFACES.md)
 
-Build a custom wet DSP effect on the working Bennu B06 application. The SDK
+GOHO SDK is the development kit for GOHO modules. This beta uses the working
+Bennu B06 application as its first verified baseline for custom wet DSP. The SDK
 keeps the board controls, calibrated input, dry/wet mixer, onboard reverb,
 USB Audio/MIDI/CDC and existing GOHO Bootloader update path. The original
 built-in synthesizer is a separate path. If you don't write code, start by
@@ -54,4 +55,4 @@ For your own DSP, edit just `goho_modules/bennu/dsp/user_dsp.h`, then run
 - **Linux:** not yet validated for this standalone SDK.
 
 Version or download help: [Arm older toolchain releases](https://support.arm.com/documentation/ka005611/1-0).
-[License and notices](LICENSE) · [Report an issue](https://github.com/chenhaoyt2025/GOHO-Bennu-SDK/issues).
+[License and notices](LICENSE) · [Report an issue](https://github.com/chenhaoyt2025/GOHO-SDK/issues).

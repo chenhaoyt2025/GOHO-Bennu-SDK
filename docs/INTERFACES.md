@@ -1,4 +1,4 @@
-# Bennu SDK interface / Bennu SDK 接口
+# GOHO SDK interface / GOHO SDK 接口（Bennu B06 基线）
 
 The application runs under an existing compatible GOHO Bootloader; the SDK
 does not install or replace that bootloader. The H743 app starts at

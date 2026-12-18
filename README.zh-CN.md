@@ -1,8 +1,9 @@
-# GOHO Bennu SDK 中文说明
+# GOHO SDK 中文说明
 
 [English](README.md) · [复制给你的 AI](START-HERE.md) · [硬件与 DSP 绑定](docs/INTERFACES.md)
 
-这是以已运行的 Bennu B06 为底的 DSP 替换 SDK。用户只写湿声效果、绑定参数。
+GOHO SDK 是面向 GOHO 模块开发的工具包，不是单个模块专用的 SDK。
+本 Beta 的首个验证基线是 Bennu B06；用户只需要编写湿声 DSP 并绑定参数。
 原平台的输入选择和增益、干湿比、板载混响、控件、USB Audio/MIDI/CDC 和校准保留；
 已有 GOHO Bootloader 不需要重装。波表合成是独立路径。不懂代码，就从上面的可复制提示词开始。
 
@@ -42,4 +43,4 @@ bash scripts/build.sh lowpass
 - **Linux：待验证。** 不把其他项目的 Linux 编译结果算到这个版本。
 
 [Arm 旧版本安装说明](https://support.arm.com/documentation/ka005611/1-0) ·
-[许可证](LICENSE) · [反馈和审查](https://github.com/chenhaoyt2025/GOHO-Bennu-SDK/issues)
+[许可证](LICENSE) · [反馈和审查](https://github.com/chenhaoyt2025/GOHO-SDK/issues)
