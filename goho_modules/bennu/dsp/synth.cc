@@ -42,6 +42,9 @@ void Synth::Init(uint16_t* reverb_buffer) {
   const float sr = 48000.0f;
   
   reverb_.Init(reverb_buffer, sr);
+#if defined(GOHO_SDK_DJ_FILTER_POT)
+  dj_filter_.Reset(sr);
+#endif
 
   dry_ = 0.0f;
   wet_ = 0.0f;
@@ -122,6 +125,10 @@ void Synth::Render(
     out[i] = dry_modulation.Next() * out[i] + w * wet_modulation.Next();
   }
   
+#if defined(GOHO_SDK_DJ_FILTER_POT)
+  dj_filter_.SetPosition(mix_parameters.dj_position);
+  dj_filter_.Process(out, size);
+#endif
   pre_reverb_limiter_.Process(out, size);
   
   // Reverb.

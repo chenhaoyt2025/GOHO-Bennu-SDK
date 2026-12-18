@@ -74,6 +74,9 @@ class Synth {
   float dry_;
   float wet_;
   
+#if defined(GOHO_SDK_DJ_FILTER_POT)
+  goho::dsp::DjFilter dj_filter_;
+#endif
   goho::dsp::effects::Reverb reverb_;
   Limiter pre_reverb_limiter_;
   Limiter output_limiter_;

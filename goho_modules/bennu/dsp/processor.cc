@@ -101,6 +101,9 @@ void Processor::Configure(Media media, bool mono) {
   trigger_generator_.Init(sr);
   delay_controller_.Init(sr, max_delay * (mono ? 2 : 1));
   reverb_.Reset(sr);
+#if defined(GOHO_SDK_DJ_FILTER_POT)
+  dj_filter_.Reset(sr);
+#endif
 }
 
 void Processor::Process(
@@ -254,6 +257,10 @@ void Processor::Process(
     wow_and_flutter_.Process(out, size);
   }
   
+#if defined(GOHO_SDK_DJ_FILTER_POT)
+  dj_filter_.SetPosition(mix_parameters.dj_position);
+  dj_filter_.Process(out, size);
+#endif
   pre_reverb_limiter_.Process(out, size);
   
   // Reverb.

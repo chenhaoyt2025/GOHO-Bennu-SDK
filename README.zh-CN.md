@@ -1,6 +1,6 @@
 # GOHO SDK 中文说明
 
-[English](README.md) · [复制给你的 AI](START-HERE.md) · [硬件与 DSP 绑定](docs/INTERFACES.md)
+[English](README.md) · [复制给你的 AI](START-HERE.md) · [硬件与 DSP 绑定](docs/INTERFACES.md) · [移植演奏控件](docs/PORT-PERFORMANCE.md)
 
 GOHO SDK 用来给 GOHO 模块制作自定义固件。不懂代码也可以：告诉 AI 你想要什么声音、希望旋钮和按键怎么用。
 

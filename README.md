@@ -1,7 +1,7 @@
 # GOHO SDK
 
 [简体中文](README.zh-CN.md) · [Copy a prompt for your AI](START-HERE.md) ·
-[Hardware and DSP bindings](docs/INTERFACES.md)
+[Hardware and DSP bindings](docs/INTERFACES.md) · [Port performance controls](docs/PORT-PERFORMANCE.md)
 
 Use GOHO SDK to build custom firmware for your GOHO module. Describe the sound and controls you want; your AI can implement and build it using this repository.
 

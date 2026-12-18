@@ -276,6 +276,32 @@ void CommandConsole::ProcessLine() {
     return;
   }
 
+#if defined(GOHO_SDK_ENGINE_CONTROL)
+  using goho::control::EngineAction;
+  if (hardware_event_monitor_ && hardware_event_monitor_->engines()) {
+    auto* engines = hardware_event_monitor_->engines();
+    const auto engine_cmd = goho::control::ParseEngineCommand(
+        command, hardware_event_monitor_->group_number() == 9U,
+        engines->count());
+    switch (engine_cmd.action) {
+      case EngineAction::kSelect:
+        engines->Select(engine_cmd.index);
+        SelectMonitorGroup(9);
+        return;
+      case EngineAction::kNext:
+      case EngineAction::kPrevious:
+        engines->Step(engine_cmd.action == EngineAction::kNext);
+        SelectMonitorGroup(9);
+        return;
+      case EngineAction::kInvalid:
+        WriteLine("ERR invalid engine index");
+        return;
+      case EngineAction::kNotHandled:
+        break;
+    }
+  }
+#endif
+
   // Digits 1-9 select groups directly; 0 selects group 10 (source status).
   if (command[1] == '\0' && command[0] >= '1' && command[0] <= '9') {
     SelectMonitorGroup(static_cast<uint8_t>(command[0] - '0'));
@@ -332,7 +358,16 @@ void CommandConsole::ProcessLine() {
     WriteLine("OK format: S toggles full or compact one-line output");
     WriteLine("OK groups: 1 Cv in | 2 Knob | 3 Mux | 4 Button");
     WriteLine("OK groups: 5 Trigger gate | 6 Led | 7 Cv out");
-    WriteLine("OK groups: 8 Gate trigger out | 9 Unused | 0 Source");
+#if defined(GOHO_SDK_ENGINE_CONTROL)
+    if (hardware_event_monitor_ && hardware_event_monitor_->engines() &&
+        hardware_event_monitor_->engines()->count()) {
+      WriteLine("OK groups: 8 Gate trigger out | 9 Engine | 0 Source");
+      WriteLine("OK engine: 9 reads; in 9 +/- steps; E<number>/M<number> selects");
+    } else
+#endif
+    {
+      WriteLine("OK groups: 8 Gate trigger out | 9 Unused | 0 Source");
+    }
     WriteLine("OK led: led <1-9> <0-255|on|off> | led auto");
     WriteLine("OK boot: boot info | XXX = virtual disk");
     WriteLine("OK factory: factory help");

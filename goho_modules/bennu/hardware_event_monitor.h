@@ -16,6 +16,10 @@ class UserButtons;
 }
 }
 
+#if defined(GOHO_SDK_ENGINE_CONTROL)
+#include "goho_core/control/engine_console.h"
+#endif
+
 namespace beads {
 
 class CvReader;
@@ -81,6 +85,14 @@ class HardwareEventMonitor {
     return synth_source_ ? "SYNTH" : "NONE";
   }
 
+#if defined(GOHO_SDK_ENGINE_CONTROL)
+  // Set before starting USB/audio. The same object drives panel and DSP.
+  void SetEngineSelection(goho::control::EngineSelection* engines) {
+    engine_selection_ = engines;
+  }
+  goho::control::EngineSelection* engines() const { return engine_selection_; }
+#endif
+
   Group group() const { return group_; }
   uint8_t group_number() const {
     return static_cast<uint8_t>(group_) + 1U;
@@ -107,6 +119,9 @@ class HardwareEventMonitor {
   void WriteCvOutGroup();
   void WriteTriggerGateOutGroup();
   void WriteUnusedGroup();
+#if defined(GOHO_SDK_ENGINE_CONTROL)
+  void WriteEngineGroup();
+#endif
   void WriteSourceStatusGroup();
   void WriteLedGroup();
   void WriteCompactGroup();
@@ -128,6 +143,10 @@ class HardwareEventMonitor {
   bool usb_source_;
   bool synth_source_;
   uint32_t no_input_ms_;
+
+#if defined(GOHO_SDK_ENGINE_CONTROL)
+  goho::control::EngineSelection* engine_selection_ = nullptr;
+#endif
 
   DISALLOW_COPY_AND_ASSIGN(HardwareEventMonitor);
 };

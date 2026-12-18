@@ -20,6 +20,8 @@ method described by its bootloader. Do not change flash layout or calibration.
 
 ## Engine/mode controls for ports / 移植时的引擎与模式控制
 
+[SDK integration notes / 编译与绑定说明](PORT-PERFORMANCE.md)
+
 **Preserve how the original is played.** Map the original controls by function
 and gesture, not by whatever the template happens to do. If the original uses
 buttons to select engines or banks, use the available GOHO buttons for that

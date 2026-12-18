@@ -34,6 +34,9 @@
 #include "bennu/dsp/granular_processor.h"
 #include "bennu/dsp/modulated_parameter.h"
 #include "goho_dsp/effects/reverb.h"
+#if defined(GOHO_SDK_DJ_FILTER_POT)
+#include "goho_dsp/filter/dj_filter.h"
+#endif
 #include "bennu/dsp/fx/wow_and_flutter.h"
 
 // Setting this flag slows down the codec to 24kHz for the MEDIA_DIRTY_TAPE
@@ -67,6 +70,9 @@ class Processor {
     float dry_wet;
     float reverb_amount;
     bool output_gate;
+#if defined(GOHO_SDK_DJ_FILTER_POT)
+    float dj_position;
+#endif
   };
   
   void Init(uint8_t* buffers[], uint16_t* reverb_buffer);
@@ -201,6 +207,9 @@ class Processor {
   float wet_;
   
   WowAndFlutter wow_and_flutter_;
+#if defined(GOHO_SDK_DJ_FILTER_POT)
+  goho::dsp::DjFilter dj_filter_;
+#endif
   goho::dsp::effects::Reverb reverb_;
   Limiter pre_reverb_limiter_;
   Limiter output_limiter_;

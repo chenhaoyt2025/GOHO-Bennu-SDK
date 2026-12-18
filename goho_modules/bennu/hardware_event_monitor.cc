@@ -181,8 +181,14 @@ void HardwareEventMonitor::RefreshGroup() {
 
   char header[64];
   const uint8_t number = static_cast<uint8_t>(group_) + 1U;
+#if defined(GOHO_SDK_ENGINE_CONTROL)
+  const char* name = group_ == GROUP_UNUSED && engines() && engines()->count()
+      ? "Engine" : GroupName(group_);
+#else
+  const char* name = GroupName(group_);
+#endif
   std::snprintf(header, sizeof(header), "Group %u %s\r\n",
-      static_cast<unsigned>(number), GroupName(group_));
+      static_cast<unsigned>(number), name);
   WriteLine(header);
 
   switch (group_) {
@@ -357,8 +363,27 @@ void HardwareEventMonitor::WriteTriggerGateOutGroup() {
 }
 
 void HardwareEventMonitor::WriteUnusedGroup() {
+#if defined(GOHO_SDK_ENGINE_CONTROL)
+  if (engines() && engines()->count()) {
+    WriteEngineGroup();
+    return;
+  }
+#endif
   WriteLine("Unused\r\n");
 }
+
+#if defined(GOHO_SDK_ENGINE_CONTROL)
+void HardwareEventMonitor::WriteEngineGroup() {
+  char line[128];
+  const uint8_t current = engines()->index();
+  const char* name = engines()->Name(current);
+  std::snprintf(line, sizeof(line), "engine=%u count=%u name=%.80s\r\n",
+                static_cast<unsigned>(current),
+                static_cast<unsigned>(engines()->count()),
+                name ? name : "-");
+  WriteLine(line);
+}
+#endif
 
 void HardwareEventMonitor::WriteSourceStatusGroup() {
   char line[64];
@@ -435,6 +460,12 @@ void HardwareEventMonitor::WriteCompactGroup() {
       used = static_cast<int>(std::strlen(line));
       break;
     case GROUP_UNUSED:
+#if defined(GOHO_SDK_ENGINE_CONTROL)
+      if (engines() && engines()->count()) {
+        WriteEngineGroup();
+        return;
+      }
+#endif
       std::snprintf(line, sizeof(line), "Unused");
       used = static_cast<int>(std::strlen(line));
       break;

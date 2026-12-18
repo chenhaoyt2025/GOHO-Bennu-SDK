@@ -44,6 +44,9 @@
 #include "bennu/drivers/watchdog.h"
 #include "bennu/drivers/ws2812.h"
 #include "bennu/midi_pitch_control.h"
+#if defined(GOHO_SDK_ABSOLUTE_MIDI)
+#include "goho_core/control/midi_note_control.h"
+#endif
 #include "bennu/dsp/processor.h"
 #include "bennu/dsp/synth.h"
 #include "bennu/factory_test.h"
@@ -105,6 +108,12 @@ Settings settings;
 Synth synth;
 Ws2812 ws2812;
 MidiPitchControl midi_pitch_control;
+#if defined(GOHO_SDK_ABSOLUTE_MIDI)
+static_assert(GOHO_SDK_MIDI_CHANNEL >= 1 && GOHO_SDK_MIDI_CHANNEL <= 16,
+              "GOHO_SDK_MIDI_CHANNEL must be in 1..16");
+goho::control::MidiNoteControl midi_notes(GOHO_SDK_MIDI_CHANNEL - 1);
+GateFlags previous_combined_seed = GATE_FLAG_LOW;
+#endif
 goho::usb::version_protocol::Responder midi_version_responder;
 goho::bootloader::BootloaderMetadata bootloader_metadata = {};
 bool bootloader_metadata_valid = false;
@@ -148,6 +157,9 @@ static void HandleMidiReceive(void*, uint8_t* data, std::uint32_t length) {
     midi_virtual_disk_pending.store(true, std::memory_order_release);
   }
   length = midi_version_responder.FilterReservedPackets(data, length);
+#if defined(GOHO_SDK_ABSOLUTE_MIDI)
+  midi_notes.Receive(data, length);
+#endif
   // USB MIDI 1.0 carries each message in a four-byte event packet. Pitch Bend
   // is decoded here and applied as a small atomic semitone offset in audio.
   for (uint32_t offset = 0U; offset + 3U < length; offset += 4U) {
@@ -391,6 +403,37 @@ void Process(
   p.pitch.has_cv = !normalization_detector.normalized(
       NORMALIZATION_DETECTOR_CHANNEL_PITCH_CV);
   p.pitch.cv = cv_reader.cv(CV_ADC_CHANNEL_PITCH);
+#if defined(GOHO_SDK_ABSOLUTE_MIDI)
+  const auto midi = midi_notes.Poll(cv_reader.raw_pot(POTS_ADC_CHANNEL_PITCH),
+      p.pitch.cv, p.pitch.has_cv, goho::usb::MidiConfigured());
+  if (synth_source_selected) {
+    if (midi.owns_pitch) {
+      // The standard synth's calibrated root (130.81 Hz) is MIDI C3.
+      // Other ports can use MIDI note units or their own reference directly.
+      p.pitch.base = midi.RelativeTo(48.0f);
+      p.pitch.cv = 0.0f;
+      p.pitch.has_cv = false;
+    } else {
+      p.pitch.base = cv_reader.pot(POTS_ADC_CHANNEL_PITCH);
+    }
+    // Build one event stream instead of letting two scanned sources fight.
+    // MIDI Note On can strum again on an already-high Gate.
+    if (seed_input || midi.gate || midi.trigger ||
+        (previous_combined_seed & GATE_FLAG_HIGH)) {
+      for (std::size_t i = 0; i < size; ++i) {
+        const GateFlags physical = seed_input ? seed_input[i] : GATE_FLAG_LOW;
+        GateFlags combined = ExtractGateFlags(previous_combined_seed,
+            (physical & GATE_FLAG_HIGH) || midi.gate);
+        if ((physical & GATE_FLAG_RISING) || (midi.trigger && i == 0))
+          combined |= GATE_FLAG_RISING;
+        previous_combined_seed = seed[i] = combined;
+      }
+      seed_input = seed;
+    }
+  } else {
+    previous_combined_seed = GATE_FLAG_LOW;
+  }
+#endif
   
 #ifdef ENABLE_ADVANCED_FEATURES
   p.monophonic_mode = settings.state().monophonic_mode;
@@ -429,6 +472,13 @@ void Process(
     m.reverb_amount = static_cast<float>(command_console.reverb_percent()) / 100.0f;
   }
   m.output_gate = settings.state().gate_output_mode;
+#if defined(GOHO_SDK_DJ_FILTER_POT)
+  static_assert(GOHO_SDK_DJ_FILTER_POT >= 0 &&
+                GOHO_SDK_DJ_FILTER_POT < POTS_ADC_CHANNEL_LAST,
+                "Select an available port-specific PotsAdcChannel.");
+  m.dj_position = cv_reader.raw_pot(
+      static_cast<PotsAdcChannel>(GOHO_SDK_DJ_FILTER_POT));
+#endif
 
   SeedButtonState seed_button_state =
       kDisableFrontPanelFreezeSeed
@@ -611,6 +661,9 @@ void Init() {
 
   cv_reader.Init(&settings);
   midi_pitch_control.Reset();
+#if defined(GOHO_SDK_ABSOLUTE_MIDI)
+  midi_notes.Reset();
+#endif
   calibrator.Init(&settings, &cv_reader, &normalization_detector);
   
   uint8_t* delay_buffers[3];
