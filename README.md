@@ -3,14 +3,11 @@
 [简体中文](README.zh-CN.md) · [Copy a prompt for your AI](START-HERE.md) ·
 [Hardware and DSP bindings](docs/INTERFACES.md)
 
-GOHO SDK is the development kit for GOHO modules. This beta uses the working
-Bennu B06 application as its first verified baseline for custom wet DSP. The SDK
-keeps the board controls, calibrated input, dry/wet mixer, onboard reverb,
-USB Audio/MIDI/CDC and existing GOHO Bootloader update path. The original
-built-in synthesizer is a separate path. If you don't write code, start by
-pasting the prompt in START-HERE into your AI.
+Use GOHO SDK to build custom firmware for your GOHO module. Describe the sound and controls you want; your AI can implement and build it using this repository.
 
-**New board?** Follow [First install: USB 1 DFU and USB 2 updates](docs/FIRST-INSTALL.md#english) before flashing an SDK application.
+1. **Prepare the board.** On a new board, connect the core board's USB 1, enter STM32 DFU, and flash the [Combo BIN](https://github.com/chenhaoyt2025/GOHO-SDK/releases/download/v0.1.0-beta.1/GOHO-BENNU-v0.4.0-B06-BL1.1.0-RAM768-DFU-COMBO-TEST.bin) at `0x08000000`. See the [first-install guide](docs/FIRST-INSTALL.md#english). Skip this step if a compatible GOHO Bootloader is already installed.
+2. **Create your firmware.** [Copy the starter prompt](START-HERE.md), describe what you want, and ask your AI to read this repository and build your custom application BIN.
+3. **Try it.** Use the [control-board USB 2 update procedure](docs/FIRST-INSTALL.md#english) for the custom application BIN, not the Combo.
 
 ## First build
 

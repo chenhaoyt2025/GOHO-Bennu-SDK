@@ -2,12 +2,11 @@
 
 [English](README.md) · [复制给你的 AI](START-HERE.md) · [硬件与 DSP 绑定](docs/INTERFACES.md)
 
-GOHO SDK 是面向 GOHO 模块开发的工具包，不是单个模块专用的 SDK。
-本 Beta 的首个验证基线是 Bennu B06；用户只需要编写湿声 DSP 并绑定参数。
-原平台的输入选择和增益、干湿比、板载混响、控件、USB Audio/MIDI/CDC 和校准保留；
-已有 GOHO Bootloader 不需要重装。波表合成是独立路径。不懂代码，就从上面的可复制提示词开始。
+GOHO SDK 用来给 GOHO 模块制作自定义固件。不懂代码也可以：告诉 AI 你想要什么声音、希望旋钮和按键怎么用。
 
-**新板首次烧录：**看[核心板 USB 1 首装、控制板 USB 2 日常更新](docs/FIRST-INSTALL.md#中文)；已装兼容 Bootloader 的板子无需重刷 Combo。
+1. **先准备板子。** 新板接核心板 USB 1，进入 STM32 DFU，把 [Combo BIN](https://github.com/chenhaoyt2025/GOHO-SDK/releases/download/v0.1.0-beta.1/GOHO-BENNU-v0.4.0-B06-BL1.1.0-RAM768-DFU-COMBO-TEST.bin) 烧到 `0x08000000`。见[首次安装指南](docs/FIRST-INSTALL.md#中文)。已装兼容 GOHO Bootloader 的板子跳过此步。
+2. **再生成自定义固件。** [复制起步提示词](START-HERE.md)，填入你的需求，让 AI 读完整的 GOHO SDK 仓库并编译出应用 BIN。
+3. **最后上板试用。** 通过[控制板 USB 2 更新流程](docs/FIRST-INSTALL.md#中文)烧自定义应用 BIN。日常更新不要再刷 Combo。
 
 ## 第一次编译
 
