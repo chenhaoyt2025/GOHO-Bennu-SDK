@@ -1,0 +1,11 @@
+/build/
+/out/
+*.o
+*.d
+*.bin
+*.elf
+*.hex
+*.uf2
+*.map
+.DS_Store
+__pycache__/

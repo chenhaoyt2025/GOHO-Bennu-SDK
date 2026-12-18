@@ -1,0 +1,10 @@
+GOHO Bennu SDK is a source distribution with mixed licenses, not an MIT-only
+firmware. File-level third-party notices remain in force.
+
+GOHO-owned contributions made available with this SDK, including the new
+examples, scripts, and onboarding documents, use the MIT
+License in LICENSES/MIT-GOHO.txt. Previously granted licenses for inherited
+GOHO code are not revoked. The combined Bennu firmware build uses the
+GPL-3.0-or-later stmlib UI event queue, so redistribution of that combined
+program must comply with the applicable GPL terms. See LICENSES/GPL-3.0.txt
+and THIRD_PARTY_NOTICES.md. No prebuilt firmware is distributed here.
